@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>PRIME SHOW</title>
+<meta name="claude:search" content="PRIME SHOW is a Netflix-style streaming app demo with a homepage, continue watching, Premium plans with bKash and Nagad payment form, an Advertise With Us form and a contact page. It has a cinematic dark navy and gold look. It is a front-end demo that stores data only in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#05060a;--nav:#0b1222;--card:#121a2e;--gold:#f5b83d;--red:#e5384f;--tx:#f2f4fa;--tx2:#9aa4bf;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:70px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:2px;color:var(--gold);font-size:20px}
+.logo span{color:var(--tx)}
+.hero{margin:0 16px;height:190px;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,#1b2a52,#0b1222 60%,#3a1020)}
+.hero h2{margin:0 0 4px;font-size:24px}
+.hero p{margin:0 0 10px;color:var(--tx2);font-size:13px}
+.btn{background:var(--gold);color:#05060a;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:var(--card);color:var(--tx)}
+h3{margin:22px 16px 10px;font-size:17px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.poster{flex:0 0 110px;height:160px;border-radius:12px;padding:8px;display:flex;align-items:flex-end;font-size:12px;font-weight:700;cursor:pointer;position:relative}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#0006;border-radius:0 0 12px 12px}
+.bar i{display:block;height:100%;background:var(--red)}
+.live{background:var(--red);border-radius:6px;padding:2px 6px;font-size:11px;margin-left:8px}
+section{display:none}
+section.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--tx2);padding:12px 4px;font-size:12px;cursor:pointer}
+nav button.on{color:var(--gold);font-weight:700}
+.box{background:var(--card);border-radius:14px;margin:0 16px 12px;padding:14px}
+.box h4{margin:0 0 6px}
+.box p{margin:4px 0;color:var(--tx2);font-size:13px}
+label{display:block;font-size:12px;color:var(--tx2);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid #2a3556;border-radius:10px;padding:10px;font-size:14px}
+.price{color:var(--gold);font-size:20px;font-weight:800}
+.note{font-size:12px;color:var(--tx2);margin:8px 16px}
+.ok{color:#6fd08c;font-size:13px;margin-top:8px}
+#player{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column;justify-content:center;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+#player.on{display:flex}
+.screen{aspect-ratio:16/9;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;text-align:center;padding:10px}
+.seek{height:6px;background:#2a3556;border-radius:3px;margin:16px 0 6px}
+.seek i{display:block;height:100%;background:var(--red);border-radius:3px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{display:inline-block;font-size:11px;background:#2a3556;border-radius:6px;padding:2px 8px;margin-top:6px}
+.ib{position:relative;background:var(--card);border:0;border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer;color:var(--tx)}
+.badge{position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;border-radius:9px;font-size:10px;min-width:16px;height:16px;line-height:16px;display:none}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:15;display:none;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 0 30px}
+.ov.on{display:block}
+.ovh{display:flex;gap:8px;padding:0 16px 8px;align-items:center}
+.grid{display:flex;flex-wrap:wrap;gap:10px;padding:8px 16px}
+.ni{background:var(--card);border-radius:12px;margin:0 16px 10px;padding:12px;font-size:14px;border-left:3px solid var(--card)}
+.ni.un{border-left-color:var(--gold)}
+.ni small{display:block;color:var(--tx2);margin-top:4px}
+</style>
+</head>
+<body>
+<header><div class="logo">PRIME<span> SHOW</span></div><div style="display:flex;gap:6px"><button class="ib" onclick="openS()" aria-label="Search">🔍</button><button class="ib" onclick="openN()" aria-label="Notifications">🔔<span id="nb" class="badge"></span></button></div></header>
+
+<section id="home" class="on">
+  <div class="hero"><h2 id="hT">রাতের শহর</h2><p>Featured · বাংলা সিনেমা · 2h 00m</p><div><button class="btn" onclick="play(0)">▶ Watch</button></div></div>
+  <div id="cw"></div>
+  <h3>Live Now <span class="live">LIVE</span></h3>
+  <div class="row"><div class="poster" style="background:linear-gradient(160deg,#5a1020,#1b0a10)">ডেমো লাইভ</div></div>
+  <div id="rows"></div>
+  <div class="box" style="margin-top:20px"><h4>ADVERTISE WITH PRIME SHOW</h4><p>আপনার ব্যবসা বা ব্র্যান্ডের বিজ্ঞাপন দিন।</p><button class="btn" onclick="tab('ads')">Advertise করুন</button></div>
+</section>
+
+<section id="prem">
+  <h3>Premium Membership</h3>
+  <div id="pk"></div>
+  <div class="box"><h4>Payment submit</h4>
+    <label>Package</label><select id="pp"></select>
+    <label>Payment method</label><select id="pm"><option>bKash</option><option>Nagad</option></select>
+    <p>Send Money করুন: <b>01874983536</b></p>
+    <label>Sender number</label><input id="ps" inputmode="numeric">
+    <label>Transaction ID</label><input id="pt">
+    <label>Amount (BDT)</label><input id="pa" inputmode="numeric">
+    <label>Receipt (screenshot)</label><input type="file" accept="image/*">
+    <p style="margin-top:12px"><button class="btn" onclick="sub('pay')">Submit</button></p>
+    <div id="payOk" class="ok"></div>
+  </div>
+  <p class="note">পেমেন্ট শুধু Owner যাচাই করার পরই Premium চালু হবে। এই ডেমোতে আসল যাচাই নেই।</p>
+</section>
+
+<section id="ads">
+  <h3>Advertise With Us</h3>
+  <div class="box"><h4>Ad packages</h4><p>Banner · 7 দিন — <span class="price">৳500</span></p><p>Video · 7 দিন — <span class="price">৳1,500</span></p><p>Native · 30 দিন — <span class="price">৳3,000</span></p><p>নিষিদ্ধ, প্রতারণামূলক বা অবৈধ বিজ্ঞাপন গ্রহণযোগ্য নয়।</p></div>
+  <div class="box"><h4>Campaign submit</h4>
+    <label>Business / brand name</label><input id="ab">
+    <label>Contact person</label><input>
+    <label>Email</label><input type="email">
+    <label>Phone</label><input inputmode="tel">
+    <label>Campaign title</label><input>
+    <label>Destination URL</label><input type="url">
+    <label>Ad type</label><select><option>Video</option><option>Banner</option><option>Native</option><option>Image</option></select>
+    <label>Creative</label><input type="file" accept="image/*,video/*">
+    <label>Payment (bKash/Nagad 01874983536) — Transaction ID</label><input>
+    <p style="margin-top:12px"><button class="btn" onclick="sub('ad')">Submit campaign</button></p>
+    <div id="adOk" class="ok"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h3>CONTACT PRIME SHOW</h3>
+  <div class="box"><p>বিজ্ঞাপন, বিজনেস, স্পনসরড ক্যাম্পেইন, টেকনিক্যাল সাপোর্ট, কনটেন্ট পার্টনারশিপ ও সাধারণ প্রশ্নের জন্য যোগাযোগ করুন।</p></div>
+  <div class="box"><h4>WhatsApp</h4><p>01603086557</p><a class="btn" href="https://wa.me/8801603086557" target="_blank" rel="noopener">WhatsApp Contact</a></div>
+  <div class="box"><h4>IMO</h4><p>01874983536</p><a class="btn" href="https://imo.im/" target="_blank" rel="noopener">IMO Contact</a><p>IMO অ্যাপে এই নম্বরে খুঁজুন।</p></div>
+  <div class="box"><h4>Email</h4><p>ahammedimtiazkironofficial4@gmail.com</p><a class="btn" href="mailto:ahammedimtiazkironofficial4@gmail.com">Send Email</a></div>
+</section>
+
+<div id="srch" class="ov"><div class="ovh"><input id="sq" placeholder="টাইটেল বা সেকশন দিয়ে খুঁজুন…" oninput="doS()"><button class="btn" onclick="closeO('srch')">✕</button></div><div id="sr" class="grid"></div></div>
+<div id="notif" class="ov"><div class="ovh"><h3 style="margin:0;flex:1">Notifications</h3><button class="btn sec" onclick="readAll()">সব পড়া</button><button class="btn" onclick="closeO('notif')">✕</button></div><div id="nl"></div><p class="note">ডেমো নোটিফিকেশন। আসল পুশ নোটিফিকেশনে Firebase FCM লাগবে।</p></div>
+<div id="player">
+  <div id="pS" class="screen"></div>
+  <div style="margin-top:12px;font-weight:700" id="pN"></div>
+  <div class="seek"><i id="pB" style="width:0"></i></div>
+  <div id="pTm" style="font-size:12px;color:var(--tx2)"></div>
+  <div class="ctl"><button class="btn sec" onclick="tog()" id="pPP">⏸</button><button class="btn sec" onclick="skip(-10)">⏪ 10</button><button class="btn sec" onclick="skip(10)">10 ⏩</button><button class="btn sec" onclick="restart()">⏮ Restart</button><button class="btn" onclick="closeP()">✕ Close</button></div>
+  <p class="note" style="margin:14px 0 0">ডেমো প্লেয়ার: আসল ভিডিও নেই, শুধু সময় গোনা হচ্ছে। পজ বা বন্ধ করলে অবস্থান সেভ হয়।</p>
+</div>
+
+<nav>
+  <button class="on" data-t="home">Home</button><button data-t="prem">Premium</button><button data-t="ads">Advertise</button><button data-t="contact">Contact</button>
+</nav>
+
+<script>
+var V=[
+ {t:"রাতের শহর",d:7200,c:"#1b2a52,#0b1222"},{t:"Midnight Run",d:6300,c:"#3a1020,#0b1222"},
+ {t:"ভালোবাসার গল্প",d:5400,c:"#2a1b52,#0b1222"},{t:"Dark Harbor",d:6900,c:"#0d3a3a,#0b1222"},
+ {t:"শেষ ট্রেন",d:6000,c:"#4a3a10,#0b1222"},{t:"Skyline",d:7000,c:"#10304a,#0b1222"}];
+var SEC=["Trending","Bangla Movies","Hindi Movies","English Movies","Web Series"];
+var PK=[["7 Days",100],["30 Days",300],["90 Days",800],["365 Days",2500]];
+var P={},cur=-1,pos=0,run=false,timer=null;
+try{P=JSON.parse(localStorage.getItem("ps_prog")||"{}")}catch(e){P={}}
+function save(){try{localStorage.setItem("ps_prog",JSON.stringify(P))}catch(e){}}
+function fmt(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(x).padStart(2,"0")}
+function poster(i,extra){var v=V[i],p=P[i]?Math.min(100,P[i]/v.d*100):0;
+ return '<div class="poster" style="background:linear-gradient(160deg,'+v.c+')" onclick="play('+i+')">'+v.t+(extra&&p?'<div class="bar"><i style="width:'+p+'%"></i></div>':'')+'</div>'}
+function render(){
+ var cw=Object.keys(P).filter(function(k){return P[k]>5&&P[k]<V[k].d-5});
+ document.getElementById("cw").innerHTML=cw.length?'<h3>Continue Watching</h3><div class="row">'+cw.map(function(k){return poster(k,1)}).join("")+'</div>':"";
+ document.getElementById("rows").innerHTML=SEC.map(function(s,n){var idx=V.map(function(_,i){return(i+n)%V.length});return'<h3>'+s+'</h3><div class="row">'+idx.map(function(i){return poster(i)}).join("")+'</div>'}).join("");
+}
+function play(i){cur=i;pos=P[i]&&P[i]<V[i].d-5?P[i]:0;var v=V[i];
+ var s=document.getElementById("pS");s.style.background="linear-gradient(160deg,"+v.c+")";s.textContent=v.t;
+ document.getElementById("pN").textContent=v.t;document.getElementById("player").classList.add("on");
+ run=true;upd();clearInterval(timer);timer=setInterval(function(){if(run){pos++;if(pos>=V[cur].d){pos=V[cur].d;run=false}if(pos%5==0)persist();upd()}},1000)}
+function persist(){if(cur<0)return;P[cur]=pos>=V[cur].d?0:pos;save()}
+function upd(){document.getElementById("pB").style.width=(pos/V[cur].d*100)+"%";document.getElementById("pTm").textContent=fmt(pos)+" / "+fmt(V[cur].d)+" · বাকি "+fmt(V[cur].d-pos);document.getElementById("pPP").textContent=run?"⏸":"▶"}
+function tog(){run=!run;persist();upd()}
+function skip(n){pos=Math.max(0,Math.min(V[cur].d,pos+n));persist();upd()}
+function restart(){pos=0;run=true;persist();upd()}
+function closeP(){persist();run=false;clearInterval(timer);document.getElementById("player").classList.remove("on");cur=-1;render()}
+document.addEventListener("visibilitychange",function(){if(document.hidden&&cur>=0)persist()});
+function tab(t){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===t)});
+ document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo(0,0);if(location.hash!=="#"+t)location.hash=t}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+function sub(k){var ok=document.getElementById(k+"Ok");
+ var need=k==="pay"?["ps","pt","pa"]:["ab"];
+ for(var i=0;i<need.length;i++){if(!document.getElementById(need[i]).value.trim()){ok.style.color="var(--red)";ok.textContent="সব ঘর পূরণ করুন।";return}}
+ ok.style.color="";ok.textContent=k==="pay"?"জমা হয়েছে। অবস্থা: PENDING PAYMENT VERIFICATION (ডেমো)":"ক্যাম্পেইন জমা হয়েছে। অবস্থা: PENDING PAYMENT VERIFICATION (ডেমো)"}
+document.getElementById("pk").innerHTML=PK.map(function(p){return'<div class="box"><h4>'+p[0]+'</h4><div class="price">৳'+p[1]+'</div><p>সব বিজ্ঞাপন বন্ধ · Premium কনটেন্ট · Premium badge</p></div>'}).join("");
+document.getElementById("pp").innerHTML=PK.map(function(p){return"<option>"+p[0]+" — ৳"+p[1]+"</option>"}).join("");
+var h=location.hash.replace("#","");if(["home","prem","ads","contact"].indexOf(h)>=0)tab(h);
+window.addEventListener("hashchange",function(){var x=location.hash.replace("#","");if(["home","prem","ads","contact"].indexOf(x)>=0)tab(x)});
+var N=[["নতুন রিলিজ: Skyline এখন দেখুন","আজ"],["ডেমো লাইভ সম্প্রচার শুরু হয়েছে","আজ"],["Premium প্যাকেজে ৳100 থেকে শুরু, বিজ্ঞাপনমুক্ত দেখুন","গতকাল"],["আপনার বিজ্ঞাপন ক্যাম্পেইন জমা পেয়েছি","গতকাল"]];
+var R=0;try{R=parseInt(localStorage.getItem("ps_read")||"0")||0}catch(e){}
+function nrender(){var un=N.length-R;var b=document.getElementById("nb");b.textContent=un;b.style.display=un>0?"block":"none";
+ document.getElementById("nl").innerHTML=N.map(function(n,i){return'<div class="ni'+(i>=R?' un':'')+'">'+n[0]+'<small>'+n[1]+'</small></div>'}).join("")}
+function readAll(){R=N.length;try{localStorage.setItem("ps_read",String(R))}catch(e){}nrender()}
+function openN(){nrender();document.getElementById("notif").classList.add("on")}
+function openS(){var o=document.getElementById("srch");o.classList.add("on");var q=document.getElementById("sq");q.value="";doS();q.focus()}
+function closeO(id){document.getElementById(id).classList.remove("on")}
+function doS(){var q=document.getElementById("sq").value.trim().toLowerCase();var out=document.getElementById("sr");
+ var hit=V.map(function(_,i){return i}).filter(function(i){if(!q)return true;if(V[i].t.toLowerCase().indexOf(q)>=0)return true;return SEC.some(function(s,n){return s.toLowerCase().indexOf(q)>=0&&V.map(function(_,j){return(j+n)%V.length}).indexOf(i)>=0})});
+ out.innerHTML=hit.length?hit.map(function(i){return poster(i)}).join(""):'<p class="note">কিছু পাওয়া যায়নি।</p>'}
+nrender();
+render();
+</script>
+</body>
+</html>
